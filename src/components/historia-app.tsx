@@ -184,6 +184,11 @@ export function HistoriaApp() {
             <h1 className="hero-title">{current.title}</h1>
             <p className="people">{current.people}</p>
             <p className="teaser">{teaserOf(current.summary)}</p>
+            {current.formula ? (
+              <div className="hero-formula">
+                <Formula tex={current.formula} />
+              </div>
+            ) : null}
             <button type="button" className="manuscript-button" onClick={() => setReading(active)}>
               Open the manuscript
             </button>
