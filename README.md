@@ -7,7 +7,7 @@ Die Hintergründe sind verspielte Knetmasse. Die Marken auf der goldenen Linie s
 ## So geht die Reise
 
 - Ziehe oder wische die Linie, oder drehe das Mausrad. Die Pfeiltasten gehen eine Entdeckung weiter.
-- Die Szene wechselt mit der Epoche: Höhle, Zikkurat, Nil, Säulen, geometrisches Muster, Kuppel, Sternwarte, weiche Maschinen, heutiger Himmel.
+- Die Szene wechselt mit der Epoche: Höhle, Zikkurat, Nil mit Pyramiden und Sphinx, Säulen, geometrisches Muster, Kuppel, Sternwarte, Dampf und Zeppelin, heutiger Himmel.
 - Tippe ein Glas-Icon für die ganze Notiz. Darin gehen Früher und Später weiter.
 - **Register** sucht Menschen, Orte und Ideen. `/` öffnet es.
 - Die Kapitelzeile unten springt durch die Epochen.

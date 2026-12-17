@@ -12,6 +12,7 @@ export type SceneId =
 export type ChapterId =
   | "prehistory"
   | "rivers"
+  | "egypt"
   | "greece"
   | "patterns"
   | "renaissance"
@@ -41,7 +42,8 @@ export type Chapter = {
 
 export const chapters: Chapter[] = [
   { id: "prehistory", name: "Tiefe Vorgeschichte", span: "Vor der Schrift" },
-  { id: "rivers", name: "Flusskulturen", span: "Mesopotamien & Ägypten" },
+  { id: "rivers", name: "Mesopotamien", span: "Zikkurat & Keilschrift" },
+  { id: "egypt", name: "Altes Ägypten", span: "Nil, Pyramiden & Sphinx" },
   { id: "greece", name: "Griechenland & Alexandria", span: "Das Zeitalter des Beweises" },
   { id: "patterns", name: "Asien, Islam & Mittelalter", span: "Stellenwert & Algebra" },
   { id: "renaissance", name: "Renaissance", span: "Sehen und lösen" },
@@ -115,19 +117,6 @@ export const milestones: Milestone[] = [
     uses: "Schreiber sagten den Himmel voraus, teilten den Tag, vermaßen Felder und teilten Waren. Sechzig Minuten und 360 Grad sind noch da, weil das System zu nützlich war, um zu sterben.",
   },
   {
-    id: "moscow",
-    scene: "nile",
-    chapter: "rivers",
-    label: "ca. 1850 v. Chr.",
-    title: "Die abgeschnittene Pyramide",
-    people: "Ein unbekannter ägyptischer Schreiber",
-    place: "Ägypten",
-    formula: "V=\\frac{h}{3}\\left(a^{2}+ab+b^{2}\\right)",
-    summary:
-      "Der Moskauer Papyrus gibt das Volumen einer Pyramide an, deren Spitze flach abgeschnitten ist. Das ist die Form einer Steinlage, einer Rampe oder eines Getreidehaufens. Die Formel ist dieselbe, die man heute für einen Pyramidenstumpf lernt.",
-    uses: "Ägypten bewegte gewaltige Mengen Stein und Getreide. Das Volumen zu kennen hieß, die Arbeit, die Rationen und die Frage zu kennen, ob ein Speicher die Jahreszeit übersteht.",
-  },
-  {
     id: "plimpton",
     scene: "ziggurat",
     chapter: "rivers",
@@ -141,9 +130,22 @@ export const milestones: Milestone[] = [
     uses: "Vermutlich ein Lehrtext für Schreiber, und vielleicht eine Hilfe, Felder, Mauern und Rampen so zu legen, dass sie sich im rechten Winkel treffen.",
   },
   {
+    id: "moscow",
+    scene: "nile",
+    chapter: "egypt",
+    label: "ca. 1850 v. Chr.",
+    title: "Die abgeschnittene Pyramide",
+    people: "Ein unbekannter ägyptischer Schreiber",
+    place: "Ägypten",
+    formula: "V=\\frac{h}{3}\\left(a^{2}+ab+b^{2}\\right)",
+    summary:
+      "Der Moskauer Papyrus gibt das Volumen einer Pyramide an, deren Spitze flach abgeschnitten ist. Das ist die Form einer Steinlage, einer Rampe oder eines Getreidehaufens. Die Formel ist dieselbe, die man heute für einen Pyramidenstumpf lernt.",
+    uses: "Ägypten bewegte gewaltige Mengen Stein und Getreide. Das Volumen zu kennen hieß, die Arbeit, die Rationen und die Frage zu kennen, ob ein Speicher die Jahreszeit übersteht.",
+  },
+  {
     id: "rhind",
     scene: "nile",
-    chapter: "rivers",
+    chapter: "egypt",
     label: "ca. 1650 v. Chr.",
     title: "Der Papyrus Rhind",
     people: "Der Schreiber Ahmes, der einen älteren Text abschreibt",
