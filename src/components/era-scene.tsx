@@ -21,7 +21,6 @@ export function EraBackdrop({ scene }: { scene: SceneId }) {
         </div>
       ))}
       <div className="vignette" />
-      <div className="grain" />
     </div>
   );
 }

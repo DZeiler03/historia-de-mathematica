@@ -22,7 +22,6 @@ import {
   chapterSpans,
   milestones,
   sceneLabel,
-  teaserOf,
   type SceneId,
 } from "@/data/timeline";
 import { EraBackdrop } from "@/components/era-scene";
@@ -172,48 +171,36 @@ export function HistoriaApp() {
       </header>
 
       <main className="stage">
-        <section className="parchment" aria-label="Timeline scroll">
-          <div className="roller roller-left" aria-hidden="true" />
-          <div className="roller roller-right" aria-hidden="true" />
-          <div className="readout" aria-live="polite">
-            <p className="eyebrow">
-              {current.label}
-              <span className="eyebrow-dot" aria-hidden="true" />
-              {current.place}
-            </p>
-            <h1 className="hero-title">{current.title}</h1>
-            <p className="people">{current.people}</p>
-            <p className="teaser">{teaserOf(current.summary)}</p>
-            {current.formula ? (
-              <div className="hero-formula">
-                <Formula tex={current.formula} />
-              </div>
-            ) : null}
-            <button type="button" className="manuscript-button" onClick={() => setReading(active)}>
-              Open the manuscript
-            </button>
-          </div>
+        <div className="caption" aria-live="polite">
+          <p className="eyebrow">
+            {current.label}
+            <span className="eyebrow-dot" aria-hidden="true" />
+            {current.place}
+          </p>
+          <h1 className="hero-title">{current.title}</h1>
+          <p className="people">{current.people}</p>
+        </div>
 
-          <div className="seal-band">
-            <button
-              type="button"
-              className="nudge nudge-left"
-              onClick={() => go(active - 1, false)}
-              disabled={active === 0}
-              aria-label="Previous discovery"
+        <div className="seal-band" aria-label="Timeline">
+          <button
+            type="button"
+            className="nudge nudge-left"
+            onClick={() => go(active - 1, false)}
+            disabled={active === 0}
+            aria-label="Previous discovery"
+          >
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <div className="scroller-wrap">
+            <div className="gold-line" aria-hidden="true" />
+            <div
+              ref={scrollerRef}
+              className="scroller"
+              onScroll={onScroll}
+              onPointerDown={() => {
+                lockUntil.current = 0;
+              }}
             >
-              <ChevronLeft aria-hidden="true" />
-            </button>
-            <div className="scroller-wrap">
-              <div className="gold-line" aria-hidden="true" />
-              <div
-                ref={scrollerRef}
-                className="scroller"
-                onScroll={onScroll}
-                onPointerDown={() => {
-                  lockUntil.current = 0;
-                }}
-              >
               <div className="track">
                 <div className="spacer" />
                 {milestones.map((milestone, index) => {
@@ -236,19 +223,18 @@ export function HistoriaApp() {
                 <div className="spacer" />
               </div>
             </div>
-            </div>
-            <button
-              type="button"
-              className="nudge nudge-right"
-              onClick={() => go(active + 1, false)}
-              disabled={active === total - 1}
-              aria-label="Next discovery"
-            >
-              <ChevronRight aria-hidden="true" />
-            </button>
           </div>
-          <p className="scroll-hint">Drag the scroll, or use the arrow keys. Dates are rounded on purpose.</p>
-        </section>
+          <button
+            type="button"
+            className="nudge nudge-right"
+            onClick={() => go(active + 1, false)}
+            disabled={active === total - 1}
+            aria-label="Next discovery"
+          >
+            <ChevronRight aria-hidden="true" />
+          </button>
+        </div>
+        <p className="scroll-hint">Drag the line, or use the arrow keys. Tap an icon for the full note.</p>
       </main>
 
       <footer className="atlas">
