@@ -5,15 +5,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Cog,
-  Columns3,
-  Footprints,
-  Hexagon,
-  Landmark,
+  DraftingCompass,
   Orbit,
   PenTool,
+  Pyramid,
   Search,
   Telescope,
-  Triangle,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -27,12 +24,47 @@ import {
 import { EraBackdrop } from "@/components/era-scene";
 import { Formula } from "@/components/formula";
 
-const sceneIcon: Record<SceneId, LucideIcon> = {
-  cave: Footprints,
-  ziggurat: Landmark,
-  nile: Triangle,
-  columns: Columns3,
-  pattern: Hexagon,
+type SealGlyph = LucideIcon | ((props: { strokeWidth?: number; "aria-hidden"?: boolean | "true" }) => React.ReactElement);
+
+function SpearIcon({ strokeWidth = 2, ...rest }: { strokeWidth?: number; "aria-hidden"?: boolean | "true" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden={rest["aria-hidden"]}>
+      <path d="M3 21 13 11" />
+      <path d="M10.5 5.5 20 3.2 17.8 12.6 13 11 10.5 5.5z" />
+    </svg>
+  );
+}
+
+function TabletIcon({ strokeWidth = 2, ...rest }: { strokeWidth?: number; "aria-hidden"?: boolean | "true" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden={rest["aria-hidden"]}>
+      <rect x="5" y="3" width="14" height="18" rx="1.6" />
+      <path d="M8 8.2 12 9.8" />
+      <path d="M8 12.2 13.2 13.8" />
+      <path d="M8 16.2 12 17.8" />
+    </svg>
+  );
+}
+
+function AbacusIcon({ strokeWidth = 2, ...rest }: { strokeWidth?: number; "aria-hidden"?: boolean | "true" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden={rest["aria-hidden"]}>
+      <rect x="3.5" y="4" width="17" height="16" rx="1.6" />
+      <path d="M9 4v16M15 4v16" />
+      <circle cx="9" cy="9" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="9" cy="15.2" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="8" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="14" r="1.7" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+const sceneIcon: Record<SceneId, SealGlyph> = {
+  cave: SpearIcon,
+  ziggurat: TabletIcon,
+  nile: Pyramid,
+  columns: DraftingCompass,
+  pattern: AbacusIcon,
   dome: PenTool,
   observatory: Telescope,
   gears: Cog,
@@ -215,7 +247,7 @@ export function HistoriaApp() {
                         aria-label={`${milestone.label}. ${milestone.title}`}
                         onClick={() => go(index, true)}
                       >
-                        <SealIcon strokeWidth={1.6} aria-hidden="true" />
+                        <SealIcon strokeWidth={2} aria-hidden="true" />
                       </button>
                     </div>
                   );

@@ -148,8 +148,8 @@
   }
 
   .brand-mark svg {
-    width: 1.15rem;
-    height: 1.15rem;
+    width: 1.4rem;
+    height: 1.4rem;
   }
 
   .wordmark {
@@ -455,8 +455,8 @@
   }
 
   .seal svg {
-    width: 0.95rem;
-    height: 0.95rem;
+    width: 1.25rem;
+    height: 1.25rem;
     filter: drop-shadow(0 1px 0 color-mix(in srgb, white 70%, transparent));
   }
 

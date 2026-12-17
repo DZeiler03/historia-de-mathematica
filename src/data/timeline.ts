@@ -41,10 +41,10 @@ export type Chapter = {
 };
 
 export const chapters: Chapter[] = [
-  { id: "prehistory", name: "Tiefe Vorgeschichte", span: "Vor der Schrift" },
+  { id: "prehistory", name: "Eiszeit", span: "Vor der Schrift" },
   { id: "rivers", name: "Mesopotamien", span: "Zikkurat & Keilschrift" },
   { id: "egypt", name: "Altes Ägypten", span: "Nil, Pyramiden & Sphinx" },
-  { id: "greece", name: "Griechenland & Alexandria", span: "Das Zeitalter des Beweises" },
+  { id: "greece", name: "Griechenland", span: "Das Zeitalter des Beweises" },
   { id: "patterns", name: "Asien, Islam & Mittelalter", span: "Stellenwert & Algebra" },
   { id: "renaissance", name: "Renaissance", span: "Sehen und lösen" },
   { id: "enlightenment", name: "Wissenschaftliche Revolution", span: "Wandel und Zufall" },
