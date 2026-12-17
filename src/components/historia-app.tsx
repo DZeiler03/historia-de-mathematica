@@ -165,7 +165,7 @@ export function HistoriaApp() {
           </p>
           <button type="button" className="index-button" onClick={() => setIndexOpen(true)}>
             <BookOpen strokeWidth={1.75} aria-hidden="true" />
-            Index
+            Register
           </button>
         </div>
       </header>
@@ -181,13 +181,13 @@ export function HistoriaApp() {
           <p className="people">{current.people}</p>
         </div>
 
-        <div className="seal-band" aria-label="Timeline">
+        <div className="seal-band" aria-label="Zeitstrahl">
           <button
             type="button"
             className="nudge nudge-left"
             onClick={() => go(active - 1, false)}
             disabled={active === 0}
-            aria-label="Previous discovery"
+            aria-label="Vorherige Entdeckung"
           >
             <ChevronLeft aria-hidden="true" />
           </button>
@@ -229,12 +229,12 @@ export function HistoriaApp() {
             className="nudge nudge-right"
             onClick={() => go(active + 1, false)}
             disabled={active === total - 1}
-            aria-label="Next discovery"
+            aria-label="Nächste Entdeckung"
           >
             <ChevronRight aria-hidden="true" />
           </button>
         </div>
-        <p className="scroll-hint">Drag the line, or use the arrow keys. Tap an icon for the full note.</p>
+        <p className="scroll-hint">Ziehe die Linie oder nutze die Pfeiltasten. Tippe ein Glas-Icon für die ganze Geschichte.</p>
       </main>
 
       <footer className="atlas">
@@ -245,7 +245,7 @@ export function HistoriaApp() {
           aria-valuemax={total}
           aria-valuenow={active + 1}
           aria-valuetext={`${current.title}, ${current.label}`}
-          aria-label="Position on the timeline"
+          aria-label="Position auf dem Zeitstrahl"
           tabIndex={0}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") go(active + 1, false);
@@ -287,8 +287,8 @@ export function HistoriaApp() {
               />
             ) : (
               <>
-                <Dialog.Title className="sr-only">Discovery</Dialog.Title>
-                <Dialog.Description className="sr-only">Manuscript closed.</Dialog.Description>
+                <Dialog.Title className="sr-only">Entdeckung</Dialog.Title>
+                <Dialog.Description className="sr-only">Notiz geschlossen.</Dialog.Description>
               </>
             )}
           </Dialog.Content>
@@ -306,11 +306,11 @@ export function HistoriaApp() {
           <Dialog.Overlay className="dialog-overlay" />
           <Dialog.Content className="dialog-card index-card">
             <div className="dialog-head">
-              <Dialog.Title className="dialog-title">Index of discoveries</Dialog.Title>
+              <Dialog.Title className="dialog-title">Register der Entdeckungen</Dialog.Title>
               <Dialog.Description className="sr-only">
-                Search and jump to a discovery on the scroll.
+                Suche und springe zu einer Entdeckung auf der Linie.
               </Dialog.Description>
-              <Dialog.Close className="close-button" aria-label="Close index">
+              <Dialog.Close className="close-button" aria-label="Register schließen">
                 <X aria-hidden="true" />
               </Dialog.Close>
             </div>
@@ -320,7 +320,7 @@ export function HistoriaApp() {
                 id={searchId}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search people, ideas, places"
+                placeholder="Menschen, Ideen, Orte suchen"
               />
             </label>
             <IndexList
@@ -358,7 +358,7 @@ function Manuscript({
           <span className="eyebrow-dot" aria-hidden="true" />
           {chapter.name}
         </p>
-        <Dialog.Close className="close-button" aria-label="Close manuscript">
+        <Dialog.Close className="close-button" aria-label="Notiz schließen">
           <X aria-hidden="true" />
         </Dialog.Close>
       </div>
@@ -370,20 +370,20 @@ function Manuscript({
           <Formula tex={item.formula} />
         </div>
       ) : null}
-      <h2 className="section-label">What it is</h2>
+      <h2 className="section-label">Was es ist</h2>
       <Dialog.Description className="manuscript-body">{item.summary}</Dialog.Description>
-      <h2 className="section-label">What people used it for</h2>
+      <h2 className="section-label">Wofür man es brauchte</h2>
       <p className="manuscript-body">{item.uses}</p>
       <div className="manuscript-nav">
         <button type="button" onClick={onPrev} disabled={index === 0}>
           <ChevronLeft aria-hidden="true" />
-          Earlier
+          Früher
         </button>
         <span className="tabular-nums">
           {index + 1} / {total}
         </span>
         <button type="button" onClick={onNext} disabled={index === total - 1}>
-          Later
+          Später
           <ChevronRight aria-hidden="true" />
         </button>
       </div>
@@ -412,7 +412,7 @@ function IndexList({
     });
 
   if (matches.length === 0) {
-    return <p className="empty-index">Nothing in the scroll matches that.</p>;
+    return <p className="empty-index">Nichts auf der Linie passt dazu.</p>;
   }
 
   return (

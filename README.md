@@ -1,21 +1,21 @@
 # Historia de Mathematica
 
-An open timeline through the history of mathematics. The line runs from the earliest tally bones to 2026: who worked on an idea, the formula when there is one, and what people actually used it for — surveying fields, predicting the sky, pricing annuities, locking a message.
+Eine offene Zeitlinie durch die Geschichte der Mathematik, auf Deutsch. Die Linie läuft von den ersten Kerbknochen bis 2026: wer an einer Idee gearbeitet hat, die Formel, wenn es eine gibt, und wofür Menschen sie wirklich brauchten — Felder vermessen, den Himmel vorhersagen, Renten bepreisen, eine Nachricht verschließen.
 
-It is an educational page, not a textbook. Dates are approximate on purpose. When several cultures reached the same idea, they are named together rather than awarded to a single “inventor.”
+Die Hintergründe sind verspielte Knetmasse. Die Marken auf der goldenen Linie sind kleine Glas-Icons. Es ist eine Lernseite, kein Lehrbuch. Jahreszahlen sind absichtlich gerundet. Wenn mehrere Kulturen dieselbe Idee erreichten, werden sie gemeinsam genannt.
 
-## How to explore
+## So geht die Reise
 
-- Drag or swipe the line, or scroll the mouse wheel. Arrow keys move one discovery at a time.
-- The scene behind the line changes with the era: cave, ziggurat, Nile, columns, geometric star, dome, observatory, brass gears, orbits.
-- Tap an icon for the full note. Inside the note, Earlier / Later keeps reading.
-- **Index** searches people, places, and ideas. Press `/` to open it.
-- The chapter row at the bottom jumps across the long nineteenth century, the river civilizations, and the rest.
+- Ziehe oder wische die Linie, oder drehe das Mausrad. Die Pfeiltasten gehen eine Entdeckung weiter.
+- Die Szene wechselt mit der Epoche: Höhle, Zikkurat, Nil, Säulen, geometrisches Muster, Kuppel, Sternwarte, weiche Maschinen, heutiger Himmel.
+- Tippe ein Glas-Icon für die ganze Notiz. Darin gehen Früher und Später weiter.
+- **Register** sucht Menschen, Orte und Ideen. `/` öffnet es.
+- Die Kapitelzeile unten springt durch die Epochen.
 
-## A note on 2024–2026
+## Ein Hinweis zu 2024–2026
 
-Geometric Langlands (2024) and the three-dimensional Kakeya conjecture (Wang & Zahl, 2025) are treated as announced proofs. Machine-written claims from 2026, including announcements that touch the Riemann hypothesis, are described as claims still under human review. A file that type-checks is not the same as a consensus.
+Geometrisches Langlands (2024) und die dreidimensionale Kakeya-Vermutung (Wang & Zahl, 2025) gelten als angekündigte Beweise. Maschinengeschriebene Behauptungen von 2026, auch solche zur Riemannschen Vermutung, sind als Behauptungen beschrieben, die noch von Menschen geprüft werden. Eine Datei, die sich prüfen lässt, ist noch kein Konsens.
 
-## Stack
+## Technik
 
-React 19, TanStack Start, Tailwind CSS, KaTeX for formulas. No account is required. Nothing is stored on a server; the timeline is the content.
+React 19, TanStack Start, Tailwind CSS, KaTeX für Formeln. Kein Konto. Nichts wird auf einem Server gespeichert; die Zeitlinie ist der Inhalt.
