@@ -92,15 +92,15 @@
     animation: era-drift 32s ease-in-out alternate infinite;
   }
 
-  .scene-cave { background-image: url("/eras/cave.jpg"); }
-  .scene-ziggurat { background-image: url("/eras/ziggurat.jpg"); }
-  .scene-nile { background-image: url("/eras/nile.jpg"); }
-  .scene-columns { background-image: url("/eras/columns.jpg"); }
-  .scene-pattern { background-image: url("/eras/pattern.jpg"); }
-  .scene-dome { background-image: url("/eras/dome.jpg"); }
-  .scene-observatory { background-image: url("/eras/observatory.jpg"); }
-  .scene-gears { background-image: url("/eras/gears.jpg"); }
-  .scene-orbits { background-image: url("/eras/orbits.jpg"); }
+  .scene-cave { background-image: url("/eras/cave.jpg?v=4"); }
+  .scene-ziggurat { background-image: url("/eras/ziggurat.jpg?v=4"); }
+  .scene-nile { background-image: url("/eras/nile.jpg?v=4"); }
+  .scene-columns { background-image: url("/eras/columns.jpg?v=4"); }
+  .scene-pattern { background-image: url("/eras/pattern.jpg?v=4"); }
+  .scene-dome { background-image: url("/eras/dome.jpg?v=4"); }
+  .scene-observatory { background-image: url("/eras/observatory.jpg?v=4"); }
+  .scene-gears { background-image: url("/eras/gears.jpg?v=4"); }
+  .scene-orbits { background-image: url("/eras/orbits.jpg?v=4"); }
 
   @keyframes era-drift {
     from { transform: scale(1.06) translate3d(0, 0, 0); }
@@ -418,25 +418,40 @@
     position: relative;
     z-index: 1;
     display: grid;
-    width: 2.15rem;
-    height: 2.15rem;
+    width: 2.35rem;
+    height: 2.35rem;
     place-items: center;
-    border: 1px solid color-mix(in srgb, white 72%, var(--color-gold));
+    border: 1px solid color-mix(in srgb, white 78%, var(--color-gold));
     border-radius: 999px;
     background:
+      radial-gradient(circle at 32% 28%, color-mix(in srgb, white 88%, transparent), transparent 42%),
       linear-gradient(
-        155deg,
-        color-mix(in srgb, white 78%, transparent),
-        color-mix(in srgb, white 14%, transparent) 46%,
-        color-mix(in srgb, var(--color-gold) 40%, transparent)
+        160deg,
+        color-mix(in srgb, white 62%, transparent),
+        color-mix(in srgb, white 10%, transparent) 42%,
+        color-mix(in srgb, var(--color-gold) 55%, transparent)
       );
     color: var(--color-ink);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px) saturate(1.35);
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, white 95%, transparent),
-      inset 0 -9px 12px color-mix(in srgb, white 20%, transparent),
-      0 8px 14px color-mix(in srgb, var(--color-soot) 30%, transparent);
+      inset 0 -10px 14px color-mix(in srgb, var(--color-gold) 28%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, white 40%, transparent),
+      0 10px 16px color-mix(in srgb, var(--color-soot) 34%, transparent);
     transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .seal::after {
+    content: "";
+    position: absolute;
+    top: 0.22rem;
+    left: 0.42rem;
+    width: 0.72rem;
+    height: 0.34rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, white, transparent);
+    opacity: 0.9;
+    pointer-events: none;
   }
 
   .seal svg {
