@@ -92,7 +92,7 @@
     animation: era-drift 32s ease-in-out alternate infinite;
   }
 
-  .scene-cave { background-image: url("/eras/cave.jpg?v=7"); }
+  .scene-cave { background-image: url("/eras/cave.jpg?v=8"); }
   .scene-ziggurat { background-image: url("/eras/ziggurat.jpg?v=4"); }
   .scene-nile { background-image: url("/eras/nile.jpg?v=8"); }
   .scene-columns { background-image: url("/eras/columns.jpg?v=4"); }
